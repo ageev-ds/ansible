@@ -1,0 +1,21 @@
+- name: InstallHaproxy
+  hosts: web_servers
+  become: yes
+  tasks:
+    - name: Install HAProxy
+      apt:
+        name: haproxy
+        state: present
+
+    - name: Settings HAProxy
+      copy:
+        src: /opt/ansible/haproxy/haproxy.cfg
+        dest: /etc/haproxy/haproxy.cfg
+        backup: yes
+
+    - name: Enable and start HAProxy
+      systemd:
+        name: haproxy
+        state: restarted
+        enabled: yes
+

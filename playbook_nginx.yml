@@ -17,39 +17,18 @@
         content: "<h1>Server {{ inventory_hostname }} page2</h1>"
         dest: /var/www/html/index1.html
         
-    - name: Settings Nginx
+    - name: Settings Nginx upstream
       copy:
         src: /opt/ansible/nginx/nginx.conf
         dest: /etc/nginx/nginx.conf
         backup: yes
-      copy:
-        src: /opt/ansible/nginx/default
+    - name : Settings Nginx ssl
+      template:
+        src: default.j2
         dest: /etc/nginx/sites-available/default
-        backup: yes
         
     - name: Start Nginx
       systemd:
         name: nginx
         state: started
-        enabled: yes
-
-- name: InstallHaproxy
-  hosts: web_servers
-  become: yes
-  tasks:
-    - name: Install HAProxy
-      apt:
-        name: haproxy
-        state: present
-        
-    - name: Settings HAProxy
-      copy:
-        src: /opt/ansible/haproxy/haproxy.cfg
-        dest: /etc/haproxy/haproxy.cfg
-        backup: yes
-        
-    - name: Enable and start HAProxy
-      systemd:
-        name: haproxy
-        state: restarted
         enabled: yes
