@@ -1,2 +1,2 @@
 ansible_user                   : root
-ansible_ssh_private_key_file   : /opt/ansible/keys/id1_rsa
+ansible_ssh_private_key_file   : /opt/ansible/keys/ansible_key
