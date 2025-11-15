@@ -1,0 +1,4 @@
+[haproxy_servers]
+site1 ansible_host=192.168.88.216
+[nginx_servers]
+site2 ansible_host=192.168.88.214

@@ -1,0 +1,55 @@
+- name: Setup Nginx web servers
+  hosts: web_servers
+  become: yes
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Page index1
+      copy:
+        content: "<h1>Server {{ inventory_hostname }}</h1>"
+        dest: /var/www/html/index.html
+        
+    - name: Page Index2
+      copy:
+        content: "<h1>Server {{ inventory_hostname }} page2</h1>"
+        dest: /var/www/html/index1.html
+        
+    - name: Settings Nginx
+      copy:
+        src: /opt/ansible/nginx/nginx.conf
+        dest: /etc/nginx/nginx.conf
+        backup: yes
+      copy:
+        src: /opt/ansible/nginx/default
+        dest: /etc/nginx/sites-available/default
+        backup: yes
+        
+    - name: Start Nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+- name: InstallHaproxy
+  hosts: web_servers
+  become: yes
+  tasks:
+    - name: Install HAProxy
+      apt:
+        name: haproxy
+        state: present
+        
+    - name: Settings HAProxy
+      copy:
+        src: /opt/ansible/haproxy/haproxy.cfg
+        dest: /etc/haproxy/haproxy.cfg
+        backup: yes
+        
+    - name: Enable and start HAProxy
+      systemd:
+        name: haproxy
+        state: restarted
+        enabled: yes
